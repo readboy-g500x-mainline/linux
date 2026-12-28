@@ -126,10 +126,10 @@
 	backlight: backlight {
 		compatible = "pwm-backlight";
 		/*
-		 * 原厂配置为 100us (10kHz)，但此面板在 12.5kHz PWM 下
-		 * 彩色区域有肉眼可见闪烁；提高到 100kHz 后闪烁消失。
+		 * 原厂为 100us；105us 正好对应 PM8937 LPG 的 6-bit
+		 * 约 9.5kHz 档位（与原厂/LK 的 6-bit PWM 一致）。
 		 */
-		pwms = <&pm8937_pwm 0 10000>;
+		pwms = <&pm8937_pwm 0 105000>;
 
 		brightness-levels = <0 255>;
 		num-interpolated-steps = <255>;

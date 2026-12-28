@@ -38,61 +38,41 @@ static void xz_nt51021_reset(struct xz_nt51021 *ctx)
 
 static int xz_nt51021_on(struct xz_nt51021 *ctx)
 {
-	struct mipi_dsi_device *dsi = ctx->dsi;
-	struct device *dev = &dsi->dev;
-	int ret;
+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
 
-	mipi_dsi_dcs_write_seq(dsi, 0x8c, 0x80);
-	mipi_dsi_dcs_write_seq(dsi, 0xc7, 0x50);
-	mipi_dsi_dcs_write_seq(dsi, 0xc5, 0x50);
-	mipi_dsi_dcs_write_seq(dsi, 0x85, 0x04);
-	mipi_dsi_dcs_write_seq(dsi, 0x86, 0x08);
-	mipi_dsi_dcs_write_seq(dsi, MIPI_DCS_READ_PPS_CONTINUE, 0x2a);
-	mipi_dsi_dcs_write_seq(dsi, 0x83, 0xaa);
-	mipi_dsi_dcs_write_seq(dsi, 0x84, 0x11);
-	mipi_dsi_dcs_write_seq(dsi, 0x9c, 0x10);
-	mipi_dsi_dcs_write_seq(dsi, MIPI_DCS_READ_PPS_CONTINUE, 0x4b);
-	mipi_dsi_dcs_write_seq(dsi, 0x83, 0x00);
-	mipi_dsi_dcs_write_seq(dsi, 0x84, 0x00);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x8c, 0x80);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc7, 0x50);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc5, 0x50);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x85, 0x04);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x86, 0x08);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_READ_PPS_CONTINUE, 0x2a);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x83, 0xaa);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x84, 0x11);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x9c, 0x10);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_READ_PPS_CONTINUE, 0x4b);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x83, 0x00);
+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x84, 0x00);
 
-	ret = mipi_dsi_dcs_exit_sleep_mode(dsi);
-	if (ret < 0) {
-		dev_err(dev, "Failed to exit sleep mode: %d\n", ret);
-		return ret;
-	}
-	msleep(50);
+	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
+	mipi_dsi_msleep(&dsi_ctx, 50);
 
-	ret = mipi_dsi_dcs_set_display_on(dsi);
-	if (ret < 0) {
-		dev_err(dev, "Failed to set display on: %d\n", ret);
-		return ret;
-	}
-	msleep(50);
+	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
+	mipi_dsi_msleep(&dsi_ctx, 50);
 
-	return 0;
+	return dsi_ctx.accum_err;
 }
 
 static int xz_nt51021_off(struct xz_nt51021 *ctx)
 {
-	struct mipi_dsi_device *dsi = ctx->dsi;
-	struct device *dev = &dsi->dev;
-	int ret;
+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
 
-	ret = mipi_dsi_dcs_set_display_off(dsi);
-	if (ret < 0) {
-		dev_err(dev, "Failed to set display off: %d\n", ret);
-		return ret;
-	}
-	msleep(50);
+	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
+	mipi_dsi_msleep(&dsi_ctx, 50);
 
-	ret = mipi_dsi_dcs_enter_sleep_mode(dsi);
-	if (ret < 0) {
-		dev_err(dev, "Failed to enter sleep mode: %d\n", ret);
-		return ret;
-	}
-	msleep(200);
+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
+	mipi_dsi_msleep(&dsi_ctx, 200);
 
-	return 0;
+	return dsi_ctx.accum_err;
 }
 
 static int xz_nt51021_prepare(struct drm_panel *panel)

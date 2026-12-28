@@ -370,15 +370,20 @@
 	model = "msm8937-readboy";
 	aux-devs = <&speaker_amp>;
 
-	/* 原厂 mixer_paths.xml: speaker 走 RX3/SPK (codec 内部 Class-D PA) */
+	/*
+	 * 原厂 mixer_paths_mtp.xml 的 speaker 路径：
+	 * HPHL/HPHR Switch + Speaker Ext ENABLE，外部功放由 HPHR 驱动，
+	 * 与同 SoC 的 xiaomi-land/prada 一致。
+	 */
 	widgets =
 		"Speaker", "Speaker",
 		"Headphone", "Headphones";
 	pin-switches = "Speaker", "Headphones";
 	audio-routing =
 		"Speaker", "Speaker Amp OUTL",
-		"Speaker Amp INL", "SPK_OUT",
-		"Speaker Amp INR", "SPK_OUT",
+		"Speaker", "Speaker Amp OUTR",
+		"Speaker Amp INL", "HPHR",
+		"Speaker Amp INR", "HPHR",
 		"Headphones", "HPH_L",
 		"Headphones", "HPH_R",
 		/* 原厂: AMIC1/AMIC3 = MIC BIAS External, AMIC2 = MIC BIAS Internal2 */

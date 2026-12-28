@@ -191,8 +191,8 @@
 		/* 精确指定硬件有效区域的原点和尺寸 */
 		touchscreen-min-x = <0>;
 		touchscreen-min-y = <0>;
-		touchscreen-size-x = <1920>;
-		touchscreen-size-y = <1200>;
+		touchscreen-size-x = <1200>;
+		touchscreen-size-y = <1920>;
 	};
 };
 

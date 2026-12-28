@@ -444,7 +444,6 @@
 	qcom,mbhc-vthreshold-high = <75 150 237 450 500>;
 	qcom,mbhc-vthreshold-low = <75 150 237 450 500>;
 	qcom,micbias1-ext-cap;
-	qcom,micbias2-ext-cap;
 
 	vdd-cdc-io-supply = <&pm8937_l5>;
 	vdd-cdc-tx-rx-cx-supply = <&pm8937_s4>;
